@@ -12,7 +12,8 @@ from psycopg_pool import AsyncConnectionPool
 
 load_dotenv()
 
-_DSN = (
+# Render는 DATABASE_URL 단일 환경변수로 제공, 로컬은 개별 변수 사용
+_DSN = os.getenv("DATABASE_URL") or (
     f"host={os.getenv('DB_HOST', 'localhost')} "
     f"port={os.getenv('DB_PORT', '5432')} "
     f"dbname={os.getenv('DB_NAME', 'todo_db')} "
