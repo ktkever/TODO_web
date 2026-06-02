@@ -87,8 +87,8 @@ DB_PASSWORD=your_password_here
 # 의존성 설치
 pip install -r requirements.txt
 
-# 서버 실행
-uvicorn app.main:app --reload
+# 서버 실행 (Windows에서는 run.py 사용 — psycopg3 비동기 드라이버 이벤트 루프 호환)
+python run.py
 ```
 
 서버 기동 후 헬스체크:

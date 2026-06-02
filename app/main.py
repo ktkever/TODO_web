@@ -32,11 +32,6 @@ app.add_middleware(
 app.include_router(categories.router)
 app.include_router(tasks.router)
 
-# 프론트엔드 정적 파일 서빙 (frontend/ 디렉터리)
-frontend_dir = os.path.join(os.path.dirname(__file__), "..", "frontend")
-if os.path.isdir(frontend_dir):
-    app.mount("/", StaticFiles(directory=frontend_dir, html=True), name="frontend")
-
 
 @app.get("/health", tags=["system"])
 async def health_check():
@@ -44,3 +39,9 @@ async def health_check():
     async with get_conn() as conn:
         await conn.execute("SELECT 1")
     return {"status": "ok", "db": "connected"}
+
+
+# 정적 파일 마운트는 API 라우트 등록 후 맨 마지막에 — 먼저 등록하면 "/" 마운트가 /health 등을 가로챔
+frontend_dir = os.path.join(os.path.dirname(__file__), "..", "frontend")
+if os.path.isdir(frontend_dir):
+    app.mount("/", StaticFiles(directory=frontend_dir, html=True), name="frontend")
